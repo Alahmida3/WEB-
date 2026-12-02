@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des médecins</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f4f7fb; color: #1e293b; margin: 0; padding: 40px 20px; }
+        .container { max-width: 800px; margin: auto; }
+        h2 { color: #0f172a; margin-bottom: 24px; border-left: 5px solid #2563eb; padding-left: 12px; }
+        .card { background: #fff; border-radius: 10px; padding: 18px 22px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
+        .doc-name { font-size: 1.1rem; font-weight: 600; color: #2563eb; text-decoration: none; }
+        .doc-name:hover { text-decoration: underline; }
+        .specs { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+        .badge { background: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+        .badge-empty { background: #f1f5f9; color: #64748b; }
+        .btn { background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; }
+        .btn:hover { background: #1d4ed8; }
+        .empty-msg { background: #fff; padding: 24px; border-radius: 10px; text-align: center; color: #64748b; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Liste des médecins</h2>
+    {% for doctor in medecins %}
+    <div class="card">
+        <div>
+            <a class="doc-name" href="{% url 'account:detail_medecin' doctor.pk %}">
+                Dr. {{ doctor.username }}
+            </a>
+            <div class="specs">
+                {% for spec in doctor.specialties.all %}
+                <span class="badge">{{ spec.nom|default:spec }}</span>
+                {% empty %}
+                <span class="badge badge-empty">Aucune spécialité</span>
+                {% endfor %}
+            </div>
+        </div>
+        <a class="btn" href="{% url 'account:detail_medecin' doctor.pk %}">Voir détails</a>
+    </div>
+    {% empty %}
+    <div class="empty-msg">Aucun médecin disponible.</div>
+    {% endfor %}
+</div>
+</body>
+</html>

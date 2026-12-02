@@ -18,7 +18,7 @@ class AppointmentInline(admin.TabularInline):
 
     def has_add_permission(self, request, obj=None):
         return False
-        
+
 @admin.register(Specialty)
 class Specialty (admin.ModelAdmin):
     list_display=('name',)
@@ -42,3 +42,5 @@ class Specialty (admin.ModelAdmin):
 class CustomUserAdmin(UserAdmin):
     add_fieldsets= UserAdmin.add_fieldsets+ (
     ( 'Informations personnelles' , {'fields': ('first_name', 'last_name','email')}),)
+
+#

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails — {{ medecin.username }}</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f4f7fb; color: #1e293b; margin: 0; padding: 40px 20px; }
+        .container { max-width: 800px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        h2 { color: #0f172a; margin: 0; border-left: 5px solid #2563eb; padding-left: 12px; }
+        .back-link { color: #2563eb; text-decoration: none; font-weight: 500; }
+        .back-link:hover { text-decoration: underline; }
+        .section { background: #fff; border-radius: 10px; padding: 20px 24px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        h3 { margin-top: 0; color: #334155; font-size: 1.05rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+        li:last-child { border-bottom: none; }
+        .badge { display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; margin-right: 6px; }
+        .empty { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Détails du médecin : {{ medecin.username }}</h2>
+        <a class="back-link" href="{% url 'account:list_medecin' %}">← Retour à la liste</a>
+    </div>
+
+    <div class="section">
+        <h3>Spécialités</h3>
+        {% for spec in specialties %}
+        <span class="badge">{{ spec.nom|default:spec }}</span>
+        {% empty %}
+        <p class="empty">Aucune spécialité.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h3>Rendez-vous</h3>
+        <ul>
+            {% for rdv in rendez_vous %}
+            <li>{{ rdv }} — <strong>Patient :</strong> {{ rdv.patient }}</li>
+            {% empty %}
+            <li class="empty">Aucun rendez-vous.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>Patients</h3>
+        <ul>
+            {% for patient in patients %}
+            <li>{{ patient }}</li>
+            {% empty %}
+            <li class="empty">Aucun patient associé.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+</body>
+</html>

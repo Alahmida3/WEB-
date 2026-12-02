@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rendez-vous ({{ status }})</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f4f7fb; color: #1e293b; margin: 0; padding: 40px 20px; }
+        .container { max-width: 750px; margin: auto; }
+        .header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+        h2 { margin: 0; color: #0f172a; }
+        .pill { background: #dbeafe; color: #1e40af; padding: 5px 14px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; }
+        .card { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .rdv-link { color: #2563eb; text-decoration: none; font-weight: 500; }
+        .rdv-link:hover { text-decoration: underline; }
+        .patient { color: #0f172a; white-space: nowrap; }
+        .empty { background: #fff; padding: 24px; border-radius: 10px; text-align: center; color: #64748b; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Rendez-vous</h2>
+        <span class="pill">{{ status }}</span>
+    </div>
+
+    {% for rdv in rendez_vous %}
+    <div class="card">
+        <a class="rdv-link" href="{% url 'appointment:detail_rdv' rdv.patient_id rdv.id %}">
+            {{ rdv }}
+        </a>
+        <strong class="patient">Patient : {{ rdv.patient }}</strong>
+    </div>
+    {% empty %}
+    <div class="empty">Aucun rendez-vous avec ce statut.</div>
+    {% endfor %}
+</div>
+</body>
+</html>
